@@ -100,6 +100,28 @@
       font-family: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
     }
 
+    .brand-wordmark--thread {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+      isolation: isolate;
+      padding: 0.1rem 0.08rem 0.26rem;
+    }
+
+    .brand-wordmark--thread::after {
+      position: absolute;
+      z-index: -1;
+      right: -0.16em;
+      bottom: -0.08em;
+      left: 0.12em;
+      height: 0.7em;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='thread' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop stop-color='%238F6CC8'/%3E%3Cstop offset='1' stop-color='%23F9B644'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3%2020C31%2019%2054%2015%2075%209C89%205%2098%202%20104%205C111%209%2091%2013%2077%2016C63%2019%2062%2024%2077%2027C104%2032%20142%2030%20177%2028' fill='none' stroke='url(%23thread)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      content: "";
+      pointer-events: none;
+    }
+
     .footer-name {
       font-family: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
     }
@@ -148,8 +170,10 @@
     }
 
     #services .section-heading-accent::after,
+    #clients .section-heading-accent::after,
     #contact .section-heading-accent::after {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath d='M5%2030C42%2030%2081%2024%20112%2015C130%2010%20151%204%20157%207C168%2012%20140%2018%20122%2022C104%2026%20100%2032%20112%2036C132%2044%20185%2043%20235%2041' fill='none' stroke='%23F9B644' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      filter: none;
     }
 
     button,
@@ -1379,7 +1403,7 @@
         <!-- Brand -->
         <a href="#top" class="flex items-center gap-3" aria-label="Aymen Qayyum home">
           <img src="aq-logo.svg" alt="" class="h-11 w-11 shrink-0 rounded-xl" width="44" height="44">
-          <span class="brand-wordmark font-bold text-[#251A18]">Aymen Qayyum</span>
+          <span class="brand-wordmark brand-wordmark--thread font-bold text-[#251A18]">Aymen Qayyum</span>
         </a>
 
         <!-- Desktop Menu -->
@@ -2562,7 +2586,7 @@
             class="inline-flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8F6CC8]"
             aria-label="Aymen Qayyum home">
             <img src="aq-logo.svg" alt="" class="h-12 w-12 shrink-0 rounded-xl" width="48" height="48">
-            <span class="brand-wordmark text-lg font-bold text-[#251A18]">Aymen Qayyum</span>
+            <span class="brand-wordmark brand-wordmark--thread text-lg font-bold text-[#251A18]">Aymen Qayyum</span>
           </a>
 
           <p class="mt-5 text-sm leading-7 text-[#251A18]/70">
