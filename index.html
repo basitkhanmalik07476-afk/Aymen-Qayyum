@@ -68,6 +68,15 @@
       font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
+    nav.sticky {
+      border-bottom: 1px solid rgb(143 108 200 / 12%);
+      background-color: rgb(249 248 252 / 88%);
+      box-shadow: 0 10px 30px rgb(37 26 24 / 5%);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      transition: box-shadow 240ms ease, background-color 240ms ease;
+    }
+
     .skip-link {
       position: fixed;
       top: 0.75rem;
@@ -98,28 +107,6 @@
 
     .brand-wordmark {
       font-family: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-    }
-
-    .brand-wordmark--thread {
-      position: relative;
-      z-index: 0;
-      display: inline-block;
-      isolation: isolate;
-      padding: 0.1rem 0.08rem 0.26rem;
-    }
-
-    .brand-wordmark--thread::after {
-      position: absolute;
-      z-index: -1;
-      right: -0.16em;
-      bottom: -0.08em;
-      left: 0.12em;
-      height: 0.7em;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='thread' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop stop-color='%238F6CC8'/%3E%3Cstop offset='1' stop-color='%23F9B644'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3%2020C31%2019%2054%2015%2075%209C89%205%2098%202%20104%205C111%209%2091%2013%2077%2016C63%2019%2062%2024%2077%2027C104%2032%20142%2030%20177%2028' fill='none' stroke='url(%23thread)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      content: "";
-      pointer-events: none;
     }
 
     .footer-name {
@@ -228,12 +215,84 @@
       }
     }
 
+    #hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 48%, rgb(143 108 200 / 9%), transparent 38%),
+        radial-gradient(ellipse at 8% 88%, rgb(249 182 68 / 10%), transparent 34%),
+        linear-gradient(135deg, #fff 0%, #FCFAFF 58%, #FFFCF5 100%) !important;
+    }
+
+    #hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 6%;
+      right: -12rem;
+      width: min(48vw, 42rem);
+      aspect-ratio: 1;
+      border: 1px solid rgb(143 108 200 / 10%);
+      border-radius: 50%;
+      box-shadow: inset 0 0 90px rgb(143 108 200 / 6%);
+      content: "";
+      pointer-events: none;
+    }
+
+    #hero > div {
+      position: relative;
+      z-index: 1;
+    }
+
     .hero-photo-frame {
       padding: 0.5rem;
       border: 1px solid rgb(143 108 200 / 18%);
       border-radius: 2rem;
       background: linear-gradient(135deg, #F0EAF8, #fff 58%, #F9B644 150%);
-      box-shadow: 0 24px 60px rgb(37 26 24 / 14%);
+      box-shadow: 0 30px 80px rgb(37 26 24 / 16%), 0 0 0 10px rgb(143 108 200 / 4%);
+      animation: hero-frame-float 8s ease-in-out infinite;
+      transition: box-shadow 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes hero-frame-float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    #services {
+      background: linear-gradient(128deg, #7050AA 0%, #8F6CC8 54%, #9B79CE 100%) !important;
+    }
+
+    #services::before {
+      position: absolute;
+      top: -16rem;
+      right: -12rem;
+      width: 38rem;
+      height: 38rem;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(255 255 255 / 12%), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    #services > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: hover) {
+      .hero-photo-frame:hover {
+        animation: none;
+        box-shadow: 0 38px 90px rgb(37 26 24 / 20%), 0 0 0 12px rgb(143 108 200 / 6%);
+        transform: translateY(-5px) rotate(0.35deg);
+      }
     }
 
     @keyframes specialty-marquee {
@@ -1266,12 +1325,41 @@
     .scroll-reveal {
       opacity: 0;
       transform: translateY(22px);
-      transition: opacity 600ms ease var(--reveal-delay, 0ms), transform 600ms ease var(--reveal-delay, 0ms);
+      transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
     }
 
     .scroll-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.99);
+      transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #clients article {
+      border-color: rgb(143 108 200 / 15%);
+      background: linear-gradient(150deg, #fff 0%, #FBF9FE 100%);
+      box-shadow: 0 16px 38px rgb(0 0 0 / 16%);
+      transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-color 300ms ease,
+        box-shadow 300ms ease,
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #clients article:hover {
+      border-color: rgb(249 182 68 / 70%);
+      box-shadow: 0 24px 48px rgb(0 0 0 / 24%);
     }
 
     .footer-name-band {
@@ -1383,8 +1471,11 @@
 
       .interactive-card,
       .button-hover,
-      .scroll-reveal {
+      .scroll-reveal,
+      .section-reveal,
+      .hero-photo-frame {
         transition: none !important;
+        animation: none !important;
         transform: none !important;
         opacity: 1;
       }
@@ -1403,7 +1494,7 @@
         <!-- Brand -->
         <a href="#top" class="flex items-center gap-3" aria-label="Aymen Qayyum home">
           <img src="aq-logo.svg" alt="" class="h-11 w-11 shrink-0 rounded-xl" width="44" height="44">
-          <span class="brand-wordmark brand-wordmark--thread font-bold text-[#251A18]">Aymen Qayyum</span>
+          <span class="brand-wordmark font-bold text-[#251A18]">Aymen Qayyum</span>
         </a>
 
         <!-- Desktop Menu -->
@@ -2586,7 +2677,7 @@
             class="inline-flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8F6CC8]"
             aria-label="Aymen Qayyum home">
             <img src="aq-logo.svg" alt="" class="h-12 w-12 shrink-0 rounded-xl" width="48" height="48">
-            <span class="brand-wordmark brand-wordmark--thread text-lg font-bold text-[#251A18]">Aymen Qayyum</span>
+            <span class="brand-wordmark text-lg font-bold text-[#251A18]">Aymen Qayyum</span>
           </a>
 
           <p class="mt-5 text-sm leading-7 text-[#251A18]/70">
@@ -2904,6 +2995,7 @@
     const animatedCards = document.querySelectorAll(
       "section article, section:not(#contact) .grid > div.rounded-2xl[class*='p-'], section:not(#contact) .grid > div.rounded-3xl[class*='p-']"
     );
+    const animatedSections = document.querySelectorAll("main > section:not([data-aos])");
     const animatedLinks = Array.from(document.querySelectorAll("a[class]")).filter((element) => {
       if (element.matches(".button-primary, .button-secondary")) return false;
 
@@ -2921,6 +3013,7 @@
       card.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
     });
 
+    animatedSections.forEach((section) => section.classList.add("section-reveal"));
     animatedLinks.forEach((link) => link.classList.add("button-hover"));
 
     if (!motionPreference && "IntersectionObserver" in window) {
@@ -2933,9 +3026,9 @@
         });
       }, { threshold: 0.12 });
 
-      document.querySelectorAll(".scroll-reveal").forEach((element) => revealObserver.observe(element));
+      document.querySelectorAll(".scroll-reveal, .section-reveal").forEach((element) => revealObserver.observe(element));
     } else {
-      document.querySelectorAll(".scroll-reveal").forEach((element) => element.classList.add("is-visible"));
+      document.querySelectorAll(".scroll-reveal, .section-reveal").forEach((element) => element.classList.add("is-visible"));
     }
   </script>
   <script>
