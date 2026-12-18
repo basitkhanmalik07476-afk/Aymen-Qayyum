@@ -121,6 +121,37 @@
       font-family: "Alice", Georgia, serif;
     }
 
+    .section-heading-accent {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+      min-width: 2.2em;
+      padding-bottom: 0.08em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .section-heading-accent::after {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: 0.02em;
+      left: 0;
+      height: 0.48em;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath d='M5%2030C42%2030%2081%2024%20112%2015C130%2010%20151%204%20157%207C168%2012%20140%2018%20122%2022C104%2026%20100%2032%20112%2036C132%2044%20185%2043%20235%2041' fill='none' stroke='%238F6CC8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      content: "";
+      filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%));
+      transform: rotate(-1deg);
+      transform-origin: left center;
+    }
+
+    #services .section-heading-accent::after,
+    #contact .section-heading-accent::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath d='M5%2030C42%2030%2081%2024%20112%2015C130%2010%20151%204%20157%207C168%2012%20140%2018%20122%2022C104%2026%20100%2032%20112%2036C132%2044%20185%2043%20235%2041' fill='none' stroke='%23F9B644' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
     button,
     [role="button"],
     .button-hover,
@@ -1461,7 +1492,7 @@
           <p class="heading-tagline mb-4 font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">Marketing Manager at Promotezz International IT Company</p>
           <h1 id="hero-heading" class="text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight text-[#251A18]">
             Aymen Qayyum
-            <span class="block text-[#8F6CC8]">Digital Marketing & E-commerce Specialist</span>
+            <span class="block text-[#8F6CC8]">Digital Marketing &amp; E-commerce <span class="section-heading-accent">Specialist</span></span>
           </h1>
 
           <p class="mt-6 text-base md:text-lg text-[#251A18]/75 leading-8 max-w-xl mx-0">
@@ -1516,7 +1547,7 @@
     <div class="mx-auto max-w-7xl" data-aos="fade-up">
       <div class="mb-8 text-left md:text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">A few highlights</p>
-        <h2 id="snapshot-heading" class="mt-3 text-2xl font-bold text-[#251A18] md:text-3xl">A few milestones from my work</h2>
+        <h2 id="snapshot-heading" class="mt-3 text-2xl font-bold text-[#251A18] md:text-3xl">A few milestones from <span class="section-heading-accent">my work</span></h2>
       </div>
 
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -1600,7 +1631,7 @@
         <div class="lg:col-span-1 flex flex-col justify-center text-left">
 
           <h2 id="strengths-heading" data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-[#251A18]">
-            What I bring to the table
+            What I bring to <span class="section-heading-accent">the table</span>
           </h2>
 
           <p class="mt-4 text-[#251A18]/70 leading-7 text-base" data-aos="fade-up">
@@ -1697,7 +1728,7 @@
 
         <!-- Image -->
 
-        <div class="order-2 lg:order-1 flex justify-center" data-aos="fade-up">
+        <div class="order-1 flex justify-center" data-aos="fade-up">
 
           <div
             class="w-full max-w-sm md:max-w-md lg:max-w-lg bg-[#8F6CC8] rounded-t-2xl rounded-b-[90px] overflow-hidden shadow-xl">
@@ -1712,7 +1743,7 @@
 
         <!-- Content -->
 
-        <div class="order-1 lg:order-2 text-left" data-aos="fade-up">
+        <div class="order-2 text-left" data-aos="fade-up">
 
           <span class="heading-tagline inline-block text-sm font-semibold uppercase tracking-widest text-[#8F6CC8] mb-4">
 
@@ -1723,7 +1754,7 @@
           <h2 id="about-heading" class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#251A18] leading-tight">
 
             Good marketing starts with
-            <span class="text-[#8F6CC8]">understanding people</span>
+            understanding <span class="section-heading-accent">people</span>
 
           </h2>
 
@@ -1826,7 +1857,7 @@
       <div class="text-left md:text-center max-w-2xl mx-auto mb-16 space-y-4">
 
         <h2 id="services-heading" class="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-          Where I can <span class="bg-[#251A18]/30 px-3 py-1 rounded-xl">make a difference</span>
+          Where I can make a <span class="section-heading-accent">difference</span>
         </h2>
         <p class="text-sm md:text-base text-white leading-relaxed">
           From planning the bigger picture to working through the details, these are the areas I focus on. </p>
@@ -1923,7 +1954,7 @@
     <div class="max-w-7xl mx-auto" data-aos="fade-up">
       <div class="max-w-2xl mb-12">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">My career so far</p>
-        <h2 id="career-heading" class="mt-3 text-3xl md:text-5xl font-bold text-[#251A18]">My professional journey</h2>
+        <h2 id="career-heading" class="mt-3 text-3xl md:text-5xl font-bold text-[#251A18]">My professional <span class="section-heading-accent">journey</span></h2>
         <p class="mt-4 leading-7 text-[#251A18]/70">
           A look at the role I hold today and the experience I bring to my work.
         </p>
@@ -1966,7 +1997,7 @@
     <div class="mx-auto max-w-7xl">
       <div class="mx-auto mb-12 max-w-2xl text-left md:text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">A few projects I've worked on</p>
-        <h2 id="work-heading" class="mt-3 text-3xl font-bold text-[#251A18] md:text-5xl">Websites built for real businesses</h2>
+        <h2 id="work-heading" class="mt-3 text-3xl font-bold text-[#251A18] md:text-5xl">Websites built for real <span class="section-heading-accent">businesses</span></h2>
         <p class="mt-4 leading-7 text-[#251A18]/70">
           Take a look at a few live websites I've helped create, from online shops to a home for Rahim Yar Khan's business community.
         </p>
@@ -2116,7 +2147,7 @@
     <div class="mx-auto max-w-7xl">
       <div class="mx-auto max-w-3xl text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#F9B644]">Good work happens together</p>
-        <h2 id="clients-heading" class="mt-3 text-3xl font-bold text-white md:text-5xl">Clients &amp; Partners</h2>
+        <h2 id="clients-heading" class="mt-3 text-3xl font-bold text-white md:text-5xl">Clients &amp; <span class="section-heading-accent">Partners</span></h2>
         <p class="mt-4 leading-7 text-white/70">Discover the brands and community partners I have had the pleasure of collaborating with. Each brings its own story, purpose, and vision worth exploring.</p>
       </div>
 
@@ -2248,7 +2279,7 @@
     <div class="mx-auto max-w-7xl">
       <div class="mx-auto max-w-3xl text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">Made with brands in mind</p>
-        <h2 id="creative-heading" class="mt-3 text-4xl font-bold leading-tight text-[#251A18] sm:text-5xl md:text-6xl">Creative Showcase</h2>
+        <h2 id="creative-heading" class="mt-3 text-4xl font-bold leading-tight text-[#251A18] sm:text-5xl md:text-6xl">Creative <span class="section-heading-accent">Showcase</span></h2>
         <p class="mx-auto mt-4 max-w-2xl leading-7 text-[#251A18]/70">
           A selection of campaigns and product visuals I've created for different brands. Each piece starts with a message and a goal.
         </p>
@@ -2284,7 +2315,7 @@
     <div class="max-w-7xl mx-auto">
       <div class="mx-auto mb-12 max-w-2xl text-left md:text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">What I work on</p>
-        <h2 id="focus-heading" class="mt-3 text-3xl md:text-5xl font-bold text-[#251A18]">The skills I bring to each project</h2>
+        <h2 id="focus-heading" class="mt-3 text-3xl md:text-5xl font-bold text-[#251A18]">The skills I bring to each <span class="section-heading-accent">project</span></h2>
         <p class="mt-4 leading-7 text-[#251A18]/70">
           Every project is different, but these are the skills I draw on most.
         </p>
@@ -2345,7 +2376,7 @@
     <div class="mx-auto max-w-7xl" data-aos="fade-up">
       <div class="mx-auto mb-12 max-w-2xl text-left md:text-center">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">Ways we can work together</p>
-        <h2 id="support-heading" class="mt-3 text-3xl font-bold text-[#251A18] md:text-5xl">Let's figure out your next step</h2>
+        <h2 id="support-heading" class="mt-3 text-3xl font-bold text-[#251A18] md:text-5xl">Let's figure out <span class="section-heading-accent">your next step</span></h2>
         <p class="mt-4 leading-7 text-[#251A18]/70">
           Whether you're growing a business online or building skills for your next opportunity, we can start with what you need most.
         </p>
@@ -2390,7 +2421,7 @@
       <div class="min-w-0 rounded-3xl bg-gradient-to-br from-[#8F6CC8] to-[#7050AA] p-6 text-white shadow-xl sm:p-8 lg:p-10">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-white/75">Get in touch</p>
         <h2 id="contact-heading" class="mt-4 max-w-md text-3xl font-bold leading-tight md:text-4xl">
-          What are you working on?
+          What are you <span class="section-heading-accent">working on?</span>
         </h2>
         <p class="mt-4 max-w-md leading-7 text-white/85">
           Have a project in mind, want a second pair of eyes on your online presence, or looking for guidance? Send me a message and we'll take it from there.
@@ -2436,7 +2467,7 @@
 
       <div class="min-w-0 rounded-3xl border border-[#E6E5EC] bg-white p-6 shadow-sm sm:p-8 lg:p-10">
         <p class="heading-tagline text-sm font-semibold uppercase tracking-[0.18em] text-[#8F6CC8]">Send me a note</p>
-        <h2 class="mt-3 text-2xl font-bold text-[#251A18] md:text-3xl">Tell me a little about it.</h2>
+        <h2 class="mt-3 text-2xl font-bold text-[#251A18] md:text-3xl">Tell me a little <span class="section-heading-accent">about it.</span></h2>
         <p class="mt-3 text-sm leading-6 text-[#251A18]/65">
           Share a few details below. I'll prepare a WhatsApp message for you to review before you send it.
         </p>
