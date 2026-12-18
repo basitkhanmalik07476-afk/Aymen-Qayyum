@@ -373,6 +373,32 @@
       object-position: center;
     }
 
+    #client-grid > article {
+      flex: 0 0 calc((100% - 1rem) / 2);
+    }
+
+    @media (min-width: 640px) {
+      #client-grid > article {
+        flex-basis: calc((100% - 2rem) / 3);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #client-grid > article {
+        flex-basis: calc((100% - 3rem) / 4);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #client-grid {
+        gap: 1.25rem;
+      }
+
+      #client-grid > article {
+        flex-basis: calc((100% - 3.75rem) / 4);
+      }
+    }
+
     .portfolio-track {
       transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2094,7 +2120,7 @@
         <p class="mt-4 leading-7 text-white/70">Discover the brands and community partners I have had the pleasure of collaborating with. Each brings its own story, purpose, and vision worth exploring.</p>
       </div>
 
-      <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-5">
+      <div id="client-grid" class="mt-12 flex flex-wrap justify-center gap-4 xl:gap-5">
         <article class="group flex h-full flex-col rounded-3xl border border-white/10 bg-white p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
           <div class="client-logo-frame">
             <img src="clients/client-01.webp" alt="Zeevon PK logo" class="client-logo-image" loading="lazy" decoding="async">
@@ -2112,6 +2138,17 @@
           </div>
           <h3 class="mt-4 flex min-h-12 items-center justify-center text-center text-base font-bold text-[#251A18]">Ehsan Zia College</h3>
           <a href="https://www.facebook.com/profile.php?id=100063767388921" target="_blank" rel="noopener noreferrer" aria-label="View Ehsan Zia College Facebook profile"
+            class="button-primary mt-auto">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> View Profile
+          </a>
+        </article>
+
+        <article class="group flex h-full flex-col rounded-3xl border border-white/10 bg-white p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <div class="client-logo-frame">
+            <img src="clients/client-11.webp" alt="Promotezz International IT Company logo" class="client-logo-image" loading="lazy" decoding="async">
+          </div>
+          <h3 class="mt-4 flex min-h-12 items-center justify-center text-center text-base font-bold text-[#251A18]">Promotezz International IT Company</h3>
+          <a href="https://www.facebook.com/PromotezzITCompany" target="_blank" rel="noopener noreferrer" aria-label="View Promotezz International IT Company Facebook profile"
             class="button-primary mt-auto">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> View Profile
           </a>
@@ -2189,17 +2226,6 @@
           </div>
           <h3 class="mt-4 flex min-h-12 items-center justify-center text-center text-base font-bold text-[#251A18]">Prmotezz International IT</h3>
           <a href="https://www.facebook.com/promotezzinternational" target="_blank" rel="noopener noreferrer" aria-label="View Prmotezz International IT Facebook profile"
-            class="button-primary mt-auto">
-            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> View Profile
-          </a>
-        </article>
-
-        <article class="group flex h-full flex-col rounded-3xl border border-white/10 bg-white p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
-          <div class="client-logo-frame">
-            <img src="clients/client-11.webp" alt="Promotezz International IT Company logo" class="client-logo-image" loading="lazy" decoding="async">
-          </div>
-          <h3 class="mt-4 flex min-h-12 items-center justify-center text-center text-base font-bold text-[#251A18]">Promotezz International IT Company</h3>
-          <a href="https://www.facebook.com/PromotezzITCompany" target="_blank" rel="noopener noreferrer" aria-label="View Promotezz International IT Company Facebook profile"
             class="button-primary mt-auto">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> View Profile
           </a>
