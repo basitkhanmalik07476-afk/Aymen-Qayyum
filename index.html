@@ -246,46 +246,9 @@
         linear-gradient(135deg, #fff 0%, #FCFAFF 58%, #FFFCF5 100%) !important;
     }
 
-    #hero::before {
-      position: absolute;
-      z-index: 0;
-      top: 18%;
-      right: 8%;
-      width: clamp(2.5rem, 6vw, 3.75rem);
-      aspect-ratio: 1;
-      border: 1px solid rgb(143 108 200 / 30%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgb(143 108 200 / 8%), transparent 72%);
-      box-shadow: 0 0 20px rgb(143 108 200 / 12%);
-      content: "";
-      pointer-events: none;
-      animation: ambient-circle-float 10s ease-in-out infinite;
-    }
-
-    #hero::after {
-      position: absolute;
-      z-index: 0;
-      top: 28%;
-      left: 8%;
-      width: clamp(1.75rem, 4vw, 2.5rem);
-      aspect-ratio: 1;
-      border: 1px solid rgb(249 182 68 / 48%);
-      border-radius: 0.55rem;
-      background: rgb(249 182 68 / 5%);
-      content: "";
-      pointer-events: none;
-      animation: ambient-box-float 13s ease-in-out infinite;
-    }
-
     #hero > div {
       position: relative;
       z-index: 1;
-    }
-
-    @keyframes ambient-orbit {
-      to {
-        transform: rotate(360deg);
-      }
     }
 
     @keyframes ambient-drift {
@@ -299,46 +262,151 @@
       }
     }
 
-    @keyframes ambient-circle-float {
-      0%,
-      100% {
-        transform: translate3d(0, 0, 0) scale(0.96);
-      }
-
-      50% {
-        transform: translate3d(0, -10px, 0) scale(1.04);
-      }
-    }
-
-    @keyframes ambient-box-float {
-      0%,
-      100% {
-        transform: translate3d(0, 0, 0) rotate(45deg);
-      }
-
-      50% {
-        transform: translate3d(0, -12px, 0) rotate(62deg);
-      }
-    }
-
     @keyframes ambient-thread-flow {
       to {
         background-position: 24px 18px, 220px 0, -180px 0;
       }
     }
 
-    @keyframes ambient-section-flow {
-      to {
-        background-position:
-          28px 18px,
-          210px -180px,
-          -180px 180px,
-          80% 8px,
-          11% calc(100% - 36px),
-          calc(11% + 27px) calc(100% - 36px),
-          11% calc(100% - 9px),
-          calc(11% + 27px) calc(100% - 9px),
-          11% calc(100% - 36px);
+    .ambient-background {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-shape {
+      position: absolute;
+      display: block;
+      border: 1px solid;
+      opacity: 0.26;
+      will-change: transform;
+    }
+
+    .ambient-shape--circle-one {
+      top: 8%;
+      left: 5%;
+      width: 2.25rem;
+      aspect-ratio: 1;
+      border-color: rgb(143 108 200 / 72%);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgb(143 108 200 / 35%);
+      animation: ambient-orbit-one 30s ease-in-out infinite;
+    }
+
+    .ambient-shape--circle-two {
+      top: 67%;
+      right: 7%;
+      width: 1.6rem;
+      aspect-ratio: 1;
+      border-color: rgb(249 182 68 / 82%);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgb(249 182 68 / 35%);
+      animation: ambient-orbit-two 28s ease-in-out infinite;
+    }
+
+    .ambient-shape--box-one {
+      top: 24%;
+      right: 15%;
+      width: 1.6rem;
+      aspect-ratio: 1;
+      border-width: 2px;
+      border-color: rgb(249 182 68 / 82%);
+      border-radius: 0.35rem;
+      background: rgb(249 182 68 / 6%);
+      box-shadow: 0 0 14px rgb(249 182 68 / 30%);
+      opacity: 0.36;
+      animation: ambient-box-orbit-one 26s ease-in-out infinite;
+    }
+
+    .ambient-shape--box-two {
+      bottom: 18%;
+      left: 12%;
+      width: 1.25rem;
+      aspect-ratio: 1;
+      border-width: 2px;
+      border-color: rgb(143 108 200 / 72%);
+      border-radius: 0.3rem;
+      background: rgb(143 108 200 / 5%);
+      box-shadow: 0 0 14px rgb(143 108 200 / 28%);
+      opacity: 0.36;
+      animation: ambient-box-orbit-two 24s ease-in-out infinite;
+    }
+
+    @keyframes ambient-orbit-one {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(0.92);
+      }
+
+      24% {
+        transform: translate3d(30vw, 12vh, 0) scale(1.06);
+      }
+
+      52% {
+        transform: translate3d(76vw, 34vh, 0) scale(0.94);
+      }
+
+      78% {
+        transform: translate3d(38vw, 68vh, 0) scale(1.08);
+      }
+    }
+
+    @keyframes ambient-orbit-two {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(0.94);
+      }
+
+      28% {
+        transform: translate3d(-32vw, -16vh, 0) scale(1.08);
+      }
+
+      58% {
+        transform: translate3d(-78vw, -42vh, 0) scale(0.92);
+      }
+
+      82% {
+        transform: translate3d(-34vw, -66vh, 0) scale(1.04);
+      }
+    }
+
+    @keyframes ambient-box-orbit-one {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0);
+      }
+
+      30% {
+        transform: translate3d(-34vw, 22vh, 0) rotate(90deg);
+      }
+
+      62% {
+        transform: translate3d(-72vw, 52vh, 0) rotate(180deg);
+      }
+
+      84% {
+        transform: translate3d(-24vw, 64vh, 0) rotate(270deg);
+      }
+    }
+
+    @keyframes ambient-box-orbit-two {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0);
+      }
+
+      26% {
+        transform: translate3d(30vw, -26vh, 0) rotate(-90deg);
+      }
+
+      56% {
+        transform: translate3d(76vw, -48vh, 0) rotate(-180deg);
+      }
+
+      82% {
+        transform: translate3d(42vw, -72vh, 0) rotate(-270deg);
       }
     }
 
@@ -349,32 +417,9 @@
       background-image:
         radial-gradient(circle, rgb(143 108 200 / 14%) 1px, transparent 1.5px),
         linear-gradient(112deg, transparent 49.7%, rgb(143 108 200 / 4%) 50%, transparent 50.3%),
-        linear-gradient(28deg, transparent 49.7%, rgb(249 182 68 / 4%) 50%, transparent 50.3%),
-        radial-gradient(circle, transparent 54%, rgb(143 108 200 / 28%) 58%, rgb(143 108 200 / 28%) 62%, transparent 66%),
-        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
-        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
-        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
-        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%));
-      background-size:
-        28px 28px,
-        210px 180px,
-        250px 220px,
-        36px 36px,
-        28px 1px,
-        1px 28px,
-        28px 1px,
-        1px 28px;
-      background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-      background-position:
-        0 0,
-        0 0,
-        35px 20px,
-        82% 4px,
-        8% calc(100% - 36px),
-        calc(8% + 27px) calc(100% - 36px),
-        8% calc(100% - 9px),
-        8% calc(100% - 36px);
-      animation: ambient-section-flow 36s ease-in-out infinite alternate;
+        linear-gradient(28deg, transparent 49.7%, rgb(249 182 68 / 4%) 50%, transparent 50.3%);
+      background-size: 28px 28px, 210px 180px, 250px 220px;
+      animation: ambient-thread-flow 36s ease-in-out infinite alternate;
     }
 
     .hero-photo-frame {
@@ -400,36 +445,6 @@
 
     #services {
       background: linear-gradient(128deg, #7050AA 0%, #8F6CC8 54%, #9B79CE 100%) !important;
-    }
-
-    #services::before {
-      position: absolute;
-      z-index: 0;
-      top: 16%;
-      right: 8%;
-      width: clamp(2.5rem, 6vw, 3.75rem);
-      aspect-ratio: 1;
-      border: 1px solid rgb(255 255 255 / 42%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgb(255 255 255 / 12%), transparent 72%);
-      box-shadow: 0 0 22px rgb(255 255 255 / 12%);
-      content: "";
-      pointer-events: none;
-      animation: ambient-circle-float 12s ease-in-out infinite;
-    }
-
-    #services::after {
-      position: absolute;
-      z-index: 0;
-      left: 8%;
-      bottom: 14%;
-      width: clamp(1.75rem, 3vw, 2.25rem);
-      aspect-ratio: 1;
-      border: 1px solid rgb(255 255 255 / 24%);
-      border-radius: 0.5rem;
-      content: "";
-      pointer-events: none;
-      animation: ambient-box-float 14s ease-in-out infinite reverse;
     }
 
     #services > div {
@@ -1539,29 +1554,11 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      background-image:
-        radial-gradient(circle, rgb(249 182 68 / 34%) 1px, transparent 1.5px),
-        radial-gradient(circle, transparent 54%, rgb(143 108 200 / 55%) 58%, rgb(143 108 200 / 55%) 62%, transparent 66%);
-      background-size: 22px 22px, 34px 34px;
-      background-position: 0 0, 15% 50%;
-      background-repeat: repeat, no-repeat;
+      background-image: radial-gradient(circle, rgb(249 182 68 / 34%) 1px, transparent 1.5px);
+      background-size: 22px 22px;
       content: "";
       opacity: 0.3;
       animation: ambient-drift 12s ease-in-out infinite;
-    }
-
-    .footer-name-band::after {
-      position: absolute;
-      top: 15%;
-      right: 8%;
-      z-index: 0;
-      width: 2rem;
-      height: 2rem;
-      border: 1px solid rgb(249 182 68 / 38%);
-      border-radius: 0.5rem;
-      content: "";
-      pointer-events: none;
-      animation: ambient-drift 10s ease-in-out infinite reverse;
     }
 
     .footer-name {
@@ -1639,20 +1636,12 @@
 
       nav.sticky::after,
       main > section:not(#hero):not(#services),
-      footer,
-      main > section:not(#hero):not(#services)::before,
-      main > section:not(#hero):not(#services)::after,
-      footer::before,
-      footer::after {
+      footer {
         animation: none;
       }
 
-      #hero::before,
-      #hero::after,
-      #services::before,
-      #services::after,
-      .footer-name-band::before,
-      .footer-name-band::after {
+      .ambient-background .ambient-shape,
+      .footer-name-band::before {
         animation: none;
       }
 
@@ -1802,6 +1791,12 @@
 
   </nav>
   <div id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <div class="ambient-background" aria-hidden="true">
+    <span class="ambient-shape ambient-shape--circle-one"></span>
+    <span class="ambient-shape ambient-shape--circle-two"></span>
+    <span class="ambient-shape ambient-shape--box-one"></span>
+    <span class="ambient-shape ambient-shape--box-two"></span>
+  </div>
   <main id="main-content" tabindex="-1">
 
   <!-- hero section  -->
