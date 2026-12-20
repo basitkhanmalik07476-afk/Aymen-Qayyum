@@ -69,12 +69,33 @@
     }
 
     nav.sticky {
+      isolation: isolate;
       border-bottom: 1px solid rgb(143 108 200 / 12%);
       background-color: rgb(249 248 252 / 88%);
       box-shadow: 0 10px 30px rgb(37 26 24 / 5%);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
       transition: box-shadow 240ms ease, background-color 240ms ease;
+    }
+
+    nav.sticky::after {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgb(143 108 200 / 30%) 1px, transparent 1.5px),
+        linear-gradient(115deg, transparent 48%, rgb(143 108 200 / 6%) 49%, transparent 50%),
+        linear-gradient(25deg, transparent 48%, rgb(249 182 68 / 5%) 49%, transparent 50%);
+      background-size: 24px 24px, 220px 100%, 200px 100%;
+      content: "";
+      opacity: 0.28;
+      pointer-events: none;
+      animation: ambient-thread-flow 30s ease-in-out infinite alternate;
+    }
+
+    nav.sticky > div:first-child {
+      position: relative;
+      z-index: 1;
     }
 
     .skip-link {
@@ -227,31 +248,33 @@
 
     #hero::before {
       position: absolute;
-      z-index: -1;
-      top: 6%;
-      right: -12rem;
-      width: min(48vw, 42rem);
+      z-index: 0;
+      top: 18%;
+      right: 8%;
+      width: clamp(2.5rem, 6vw, 3.75rem);
       aspect-ratio: 1;
-      border: 1px solid rgb(143 108 200 / 10%);
+      border: 1px solid rgb(143 108 200 / 30%);
       border-radius: 50%;
-      box-shadow: inset 0 0 90px rgb(143 108 200 / 6%);
+      background: radial-gradient(circle, rgb(143 108 200 / 8%), transparent 72%);
+      box-shadow: 0 0 20px rgb(143 108 200 / 12%);
       content: "";
       pointer-events: none;
-      animation: ambient-orbit 34s linear infinite;
+      animation: ambient-circle-float 10s ease-in-out infinite;
     }
 
     #hero::after {
       position: absolute;
-      top: 12%;
-      left: 4%;
-      width: 9rem;
-      height: 9rem;
-      background-image: radial-gradient(circle, rgb(143 108 200 / 34%) 1px, transparent 1.5px);
-      background-size: 18px 18px;
+      z-index: 0;
+      top: 28%;
+      left: 8%;
+      width: clamp(1.75rem, 4vw, 2.5rem);
+      aspect-ratio: 1;
+      border: 1px solid rgb(249 182 68 / 48%);
+      border-radius: 0.55rem;
+      background: rgb(249 182 68 / 5%);
       content: "";
-      opacity: 0.45;
       pointer-events: none;
-      animation: ambient-drift 9s ease-in-out infinite;
+      animation: ambient-box-float 13s ease-in-out infinite;
     }
 
     #hero > div {
@@ -274,6 +297,84 @@
       50% {
         transform: translate3d(12px, -14px, 0);
       }
+    }
+
+    @keyframes ambient-circle-float {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(0.96);
+      }
+
+      50% {
+        transform: translate3d(0, -10px, 0) scale(1.04);
+      }
+    }
+
+    @keyframes ambient-box-float {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(45deg);
+      }
+
+      50% {
+        transform: translate3d(0, -12px, 0) rotate(62deg);
+      }
+    }
+
+    @keyframes ambient-thread-flow {
+      to {
+        background-position: 24px 18px, 220px 0, -180px 0;
+      }
+    }
+
+    @keyframes ambient-section-flow {
+      to {
+        background-position:
+          28px 18px,
+          210px -180px,
+          -180px 180px,
+          80% 8px,
+          11% calc(100% - 36px),
+          calc(11% + 27px) calc(100% - 36px),
+          11% calc(100% - 9px),
+          calc(11% + 27px) calc(100% - 9px),
+          11% calc(100% - 36px);
+      }
+    }
+
+    main > section:not(#hero):not(#services),
+    footer {
+      position: relative;
+      isolation: isolate;
+      background-image:
+        radial-gradient(circle, rgb(143 108 200 / 14%) 1px, transparent 1.5px),
+        linear-gradient(112deg, transparent 49.7%, rgb(143 108 200 / 4%) 50%, transparent 50.3%),
+        linear-gradient(28deg, transparent 49.7%, rgb(249 182 68 / 4%) 50%, transparent 50.3%),
+        radial-gradient(circle, transparent 54%, rgb(143 108 200 / 28%) 58%, rgb(143 108 200 / 28%) 62%, transparent 66%),
+        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
+        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
+        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%)),
+        linear-gradient(rgb(249 182 68 / 34%), rgb(249 182 68 / 34%));
+      background-size:
+        28px 28px,
+        210px 180px,
+        250px 220px,
+        36px 36px,
+        28px 1px,
+        1px 28px,
+        28px 1px,
+        1px 28px;
+      background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      background-position:
+        0 0,
+        0 0,
+        35px 20px,
+        82% 4px,
+        8% calc(100% - 36px),
+        calc(8% + 27px) calc(100% - 36px),
+        8% calc(100% - 9px),
+        8% calc(100% - 36px);
+      animation: ambient-section-flow 36s ease-in-out infinite alternate;
     }
 
     .hero-photo-frame {
@@ -303,29 +404,32 @@
 
     #services::before {
       position: absolute;
-      top: -16rem;
-      right: -12rem;
-      width: 38rem;
-      height: 38rem;
-      border: 1px solid rgb(255 255 255 / 12%);
+      z-index: 0;
+      top: 16%;
+      right: 8%;
+      width: clamp(2.5rem, 6vw, 3.75rem);
+      aspect-ratio: 1;
+      border: 1px solid rgb(255 255 255 / 42%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgb(255 255 255 / 12%), transparent 68%);
+      background: radial-gradient(circle, rgb(255 255 255 / 12%), transparent 72%);
+      box-shadow: 0 0 22px rgb(255 255 255 / 12%);
       content: "";
       pointer-events: none;
-      animation: ambient-orbit 40s linear infinite reverse;
+      animation: ambient-circle-float 12s ease-in-out infinite;
     }
 
     #services::after {
       position: absolute;
-      right: 8%;
-      bottom: 8%;
-      width: 4rem;
-      height: 4rem;
+      z-index: 0;
+      left: 8%;
+      bottom: 14%;
+      width: clamp(1.75rem, 3vw, 2.25rem);
+      aspect-ratio: 1;
       border: 1px solid rgb(255 255 255 / 24%);
-      border-radius: 0.75rem;
+      border-radius: 0.5rem;
       content: "";
       pointer-events: none;
-      animation: ambient-drift 11s ease-in-out infinite reverse;
+      animation: ambient-box-float 14s ease-in-out infinite reverse;
     }
 
     #services > div {
@@ -1434,9 +1538,13 @@
     .footer-name-band::before {
       position: absolute;
       inset: 0;
-      z-index: -1;
-      background-image: radial-gradient(circle, rgb(249 182 68 / 34%) 1px, transparent 1.5px);
-      background-size: 22px 22px;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgb(249 182 68 / 34%) 1px, transparent 1.5px),
+        radial-gradient(circle, transparent 54%, rgb(143 108 200 / 55%) 58%, rgb(143 108 200 / 55%) 62%, transparent 66%);
+      background-size: 22px 22px, 34px 34px;
+      background-position: 0 0, 15% 50%;
+      background-repeat: repeat, no-repeat;
       content: "";
       opacity: 0.3;
       animation: ambient-drift 12s ease-in-out infinite;
@@ -1446,7 +1554,7 @@
       position: absolute;
       top: 15%;
       right: 8%;
-      z-index: -1;
+      z-index: 0;
       width: 2rem;
       height: 2rem;
       border: 1px solid rgb(249 182 68 / 38%);
@@ -1527,6 +1635,16 @@
       .footer-name-letter,
       .footer-name-letter::after {
         transition: none;
+      }
+
+      nav.sticky::after,
+      main > section:not(#hero):not(#services),
+      footer,
+      main > section:not(#hero):not(#services)::before,
+      main > section:not(#hero):not(#services)::after,
+      footer::before,
+      footer::after {
+        animation: none;
       }
 
       #hero::before,
